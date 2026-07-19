@@ -4,7 +4,7 @@
 
 BlackRabbit local-first 웹 유틸리티를 위한 zero-build 디자인 시스템입니다.
 
-[![Showcase](https://img.shields.io/badge/Showcase-E8795A?style=for-the-badge&logo=githubpages&logoColor=white)](https://blackrabbitdeveloper.github.io/blackrabbit-ui/showcase/)
+[![Showcase](https://img.shields.io/badge/Live_Showcase-E8795A?style=for-the-badge&logo=githubpages&logoColor=white)](https://blackrabbitdeveloper.github.io/blackrabbit-ui/showcase/)
 [![Version](https://img.shields.io/badge/version-0.3.0-248A5A?style=for-the-badge)](package.json)
 [![License](https://img.shields.io/badge/license-MIT-3478F6?style=for-the-badge)](LICENSE)
 
@@ -21,6 +21,7 @@ BlackRabbit local-first 웹 유틸리티를 위한 zero-build 디자인 시스�
 - 유틸리티, 게시판, 대시보드용 실행 가능한 앱 템플릿
 - 독립 저장소에 버전된 배포본을 복사하는 동기화 스크립트
 - 브라우저에서 확인하는 컴포넌트 쇼케이스
+- Utility, Board, Dashboard 전체를 실행하는 라이브 데모
 
 ## 빠른 시작
 

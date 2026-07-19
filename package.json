@@ -5,7 +5,8 @@
   "description": "Zero-build design system for BlackRabbit local-first web utilities",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs && node scripts/build-showcase.mjs",
+    "build:showcase": "node scripts/build-showcase.mjs",
     "create": "node scripts/create-app.mjs",
     "dev": "npx serve . -l 4100",
     "test": "node --test",
