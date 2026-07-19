@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlackRabbit UI Showcase</title>
+  <link rel="stylesheet" href="../dist/blackrabbit-ui.css">
+  <style>
+    .showcase-grid { margin-top: 40px; }
+    .showcase-upload { grid-column: span 7; }
+    .showcase-controls { grid-column: span 5; }
+    .stack { display: grid; gap: 16px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 720px) { .showcase-upload, .showcase-controls { grid-column: 1 / -1; } }
+  </style>
+</head>
+<body data-br-home="https://blackrabbitdeveloper.github.io/">
+  <header class="br-header">
+    <div class="br-shell br-header__inner">
+      <a class="br-brand" href="./">
+        <span class="br-brand__mark">&gt;_</span>
+        <span><span class="br-brand__name">blackrabbit.ui</span><span class="br-brand__caption">component showcase</span></span>
+      </a>
+    </div>
+  </header>
+  <main class="br-shell br-main">
+    <p class="br-eyebrow">v0.1.0 / system.ready</p>
+    <h1 class="br-title">Console clarity.<br>Mac polish.</h1>
+    <p class="br-lead">BlackRabbit local-first 유틸리티를 위한 가벼운 디자인 시스템입니다.</p>
+
+    <div class="br-grid showcase-grid">
+      <section class="br-card showcase-upload">
+        <div class="br-card__header"><h2>&gt; file.open</h2><p>공통 파일 선택 상태</p></div>
+        <div class="br-card__body"><div class="br-dropzone"><span class="br-dropzone__icon">＋</span><strong>파일을 여기에 놓으세요</strong></div></div>
+      </section>
+      <section class="br-card showcase-controls">
+        <div class="br-card__header"><h2>&gt; output.configure</h2><p>공통 폼과 동작</p></div>
+        <div class="br-card__body stack">
+          <label class="br-field"><span class="br-label">파일 이름</span><input class="br-input" value="untitled-file"></label>
+          <label class="br-field"><span class="br-label">출력 형식</span><select class="br-select"><option>PNG</option><option>JPEG</option></select></label>
+          <div class="row"><button class="br-button br-button--primary">실행</button><button class="br-button">초기화</button></div>
+          <span class="br-status">local processing</span>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="../dist/blackrabbit-ui.js"></script>
+</body>
+</html>
