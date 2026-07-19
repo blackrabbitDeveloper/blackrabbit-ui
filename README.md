@@ -5,7 +5,7 @@
 BlackRabbit local-first 웹 유틸리티를 위한 zero-build 디자인 시스템입니다.
 
 [![Showcase](https://img.shields.io/badge/Showcase-E8795A?style=for-the-badge&logo=githubpages&logoColor=white)](https://blackrabbitdeveloper.github.io/blackrabbit-ui/showcase/)
-[![Version](https://img.shields.io/badge/version-0.1.0-248A5A?style=for-the-badge)](package.json)
+[![Version](https://img.shields.io/badge/version-0.2.0-248A5A?style=for-the-badge)](package.json)
 [![License](https://img.shields.io/badge/license-MIT-3478F6?style=for-the-badge)](LICENSE)
 
 </div>
@@ -23,6 +23,30 @@ BlackRabbit local-first 웹 유틸리티를 위한 zero-build 디자인 시스�
 - 브라우저에서 확인하는 컴포넌트 쇼케이스
 
 ## 빠른 시작
+
+새 앱을 바로 생성할 수 있습니다.
+
+```bash
+npm run build
+npm run create -- ../image-tool \
+  --name="Image Tool" \
+  --command="image.process" \
+  --description="이미지를 빠르고 안전하게 처리합니다." \
+  --accept="image/*" \
+  --accept-label="PNG · JPEG · WebP"
+```
+
+생성된 앱에는 다음 기능이 기본 포함됩니다.
+
+- 공통 헤더와 Home·테마 네비게이션
+- 파일 드래그 앤 드롭과 형식·크기 검증
+- 선택 파일 요약과 출력 설정
+- 처리 진행률, 결과, 오류, 토스트 상태
+- 키보드 접근성과 모바일 레이아웃
+- 순수 로직 모듈과 Node 기본 테스트
+- 로컬 정적 서버와 프로젝트 README
+
+수동으로 연결할 때는 다음 두 파일을 사용합니다.
 
 ```html
 <link rel="stylesheet" href="vendor/blackrabbit-ui/blackrabbit-ui.css">
@@ -86,8 +110,8 @@ vendor/blackrabbit-ui/blackrabbit-ui.js
 ```text
 src/            디자인 토큰, 컴포넌트, 네비게이션 원본
 dist/           앱에 배포하는 통합 CSS와 JavaScript
-templates/      새 앱 셸과 README 템플릿
-scripts/        빌드 및 동기화 도구
+templates/      상태 기반 앱 셸과 README 템플릿
+scripts/        빌드, 앱 생성, 동기화 도구
 showcase/       컴포넌트 전시 페이지
 test/           패키지 계약 테스트
 ```

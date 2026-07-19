@@ -20,4 +20,14 @@ test('starter template consumes versioned dist assets', async () => {
   assert.match(html, /blackrabbit-ui\.css/);
   assert.match(html, /blackrabbit-ui\.js/);
   assert.match(html, /data-br-home/);
+  assert.match(html, /progress-panel/);
+  assert.match(html, /error-panel/);
+});
+
+test('starter includes pure core logic and runnable project metadata', async () => {
+  const core = await readFile(new URL('../templates/app-shell/js/core.js', import.meta.url), 'utf8');
+  const packageJson = JSON.parse(await readFile(new URL('../templates/app-shell/package.json', import.meta.url), 'utf8'));
+  assert.match(core, /validateFile/);
+  assert.equal(packageJson.scripts.test, 'node --test');
+  assert.equal(packageJson.scripts.dev, 'node serve.mjs');
 });

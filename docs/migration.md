@@ -1,5 +1,11 @@
 # 기존 앱 마이그레이션
 
+새 프로젝트는 마이그레이션 대신 생성 명령을 권장합니다.
+
+```bash
+npm run create -- ../new-utility --name="New Utility" --command="file.process"
+```
+
 ## 1. 배포본 복사
 
 프레임워크 저장소에서 실행합니다.

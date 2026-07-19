@@ -1,11 +1,12 @@
 {
   "name": "@blackrabbit/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Zero-build design system for BlackRabbit local-first web utilities",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "create": "node scripts/create-app.mjs",
     "dev": "npx serve . -l 4100",
     "test": "node --test",
     "sync": "node scripts/sync.mjs"
