@@ -49,3 +49,10 @@ test('dashboard template exposes data aggregation contracts', async () => {
   assert.match(html, /metrics/);
   assert.match(html, /event-rows/);
 });
+
+test('showcase links every runnable template demo', async () => {
+  const html = await readFile(new URL('../showcase/index.html', import.meta.url), 'utf8');
+  assert.match(html, /templates\/utility\//);
+  assert.match(html, /templates\/board\//);
+  assert.match(html, /templates\/dashboard\//);
+});
