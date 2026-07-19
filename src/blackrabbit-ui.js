@@ -53,7 +53,7 @@
   applyTheme(preferredTheme());
 
   window.BlackRabbitUI = Object.freeze({
-    version: '0.2.0',
+    version: '0.3.0',
     getTheme: () => root.dataset.theme,
     setTheme: applyTheme,
   });

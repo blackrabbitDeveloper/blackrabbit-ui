@@ -31,3 +31,21 @@ test('starter includes pure core logic and runnable project metadata', async () 
   assert.equal(packageJson.scripts.test, 'node --test');
   assert.equal(packageJson.scripts.dev, 'node serve.mjs');
 });
+
+test('board template separates storage and query contracts', async () => {
+  const store = await readFile(new URL('../templates/board-shell/js/store.js', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../templates/board-shell/index.html', import.meta.url), 'utf8');
+  assert.match(store, /createStore/);
+  assert.match(store, /queryPosts/);
+  assert.match(html, /editor-dialog/);
+  assert.match(html, /delete-dialog/);
+});
+
+test('dashboard template exposes data aggregation contracts', async () => {
+  const data = await readFile(new URL('../templates/dashboard-shell/js/data.js', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../templates/dashboard-shell/index.html', import.meta.url), 'utf8');
+  assert.match(data, /summarize/);
+  assert.match(data, /filterEvents/);
+  assert.match(html, /metrics/);
+  assert.match(html, /event-rows/);
+});

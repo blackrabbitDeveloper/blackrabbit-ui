@@ -5,7 +5,7 @@
 {{APP_DESCRIPTION}}
 
 [![Open App](https://img.shields.io/badge/Open_App-E8795A?style=for-the-badge&logo=googlechrome&logoColor=white)]({{APP_URL}})
-[![BlackRabbit UI](https://img.shields.io/badge/BlackRabbit_UI-0.2.0-248A5A?style=for-the-badge)](https://github.com/blackrabbitDeveloper/blackrabbit-ui)
+[![BlackRabbit UI](https://img.shields.io/badge/BlackRabbit_UI-0.3.0-248A5A?style=for-the-badge)](https://github.com/blackrabbitDeveloper/blackrabbit-ui)
 
 </div>
 

@@ -5,7 +5,7 @@
 BlackRabbit local-first 웹 유틸리티를 위한 zero-build 디자인 시스템입니다.
 
 [![Showcase](https://img.shields.io/badge/Showcase-E8795A?style=for-the-badge&logo=githubpages&logoColor=white)](https://blackrabbitdeveloper.github.io/blackrabbit-ui/showcase/)
-[![Version](https://img.shields.io/badge/version-0.2.0-248A5A?style=for-the-badge)](package.json)
+[![Version](https://img.shields.io/badge/version-0.3.0-248A5A?style=for-the-badge)](package.json)
 [![License](https://img.shields.io/badge/license-MIT-3478F6?style=for-the-badge)](LICENSE)
 
 </div>
@@ -18,7 +18,7 @@ BlackRabbit local-first 웹 유틸리티를 위한 zero-build 디자인 시스�
 - 앱 셸, 브랜드, 버튼, 폼, 카드, 드롭존, 상태 컴포넌트
 - 공통 `← Home` 및 테마 전환 네비게이션
 - `utils-theme` 로컬 저장소 키를 사용하는 앱 간 테마 공유
-- 새 유틸리티용 앱 셸과 README 템플릿
+- 유틸리티, 게시판, 대시보드용 실행 가능한 앱 템플릿
 - 독립 저장소에 버전된 배포본을 복사하는 동기화 스크립트
 - 브라우저에서 확인하는 컴포넌트 쇼케이스
 
@@ -29,6 +29,7 @@ BlackRabbit local-first 웹 유틸리티를 위한 zero-build 디자인 시스�
 ```bash
 npm run build
 npm run create -- ../image-tool \
+  --template=utility \
   --name="Image Tool" \
   --command="image.process" \
   --description="이미지를 빠르고 안전하게 처리합니다." \
@@ -45,6 +46,34 @@ npm run create -- ../image-tool \
 - 키보드 접근성과 모바일 레이아웃
 - 순수 로직 모듈과 Node 기본 테스트
 - 로컬 정적 서버와 프로젝트 README
+
+## 템플릿 유형
+
+### Utility
+
+파일 입력 → 설정 → 처리 → 결과 흐름에 적합합니다.
+
+```bash
+npm run create -- ../image-tool --template=utility --name="Image Tool"
+```
+
+### Board
+
+게시글 검색, 분류, 작성, 수정, 삭제가 필요한 CRUD 앱에 적합합니다. 기본 데이터 어댑터는 LocalStorage를 사용합니다.
+
+```bash
+npm run create -- ../community-board --template=board --name="Community Board"
+```
+
+### Dashboard
+
+지표, 차트, 분포, 검색 가능한 데이터 테이블이 필요한 관리·조회 화면에 적합합니다.
+
+```bash
+npm run create -- ../operations-dashboard --template=dashboard --name="Operations Dashboard"
+```
+
+Board의 저장소 계약과 Dashboard의 데이터 함수는 UI에서 분리되어 있어 REST API, Firebase 또는 Supabase 어댑터로 교체할 수 있습니다.
 
 수동으로 연결할 때는 다음 두 파일을 사용합니다.
 
@@ -110,7 +139,7 @@ vendor/blackrabbit-ui/blackrabbit-ui.js
 ```text
 src/            디자인 토큰, 컴포넌트, 네비게이션 원본
 dist/           앱에 배포하는 통합 CSS와 JavaScript
-templates/      상태 기반 앱 셸과 README 템플릿
+templates/      Utility, Board, Dashboard 앱 셸
 scripts/        빌드, 앱 생성, 동기화 도구
 showcase/       컴포넌트 전시 페이지
 test/           패키지 계약 테스트
