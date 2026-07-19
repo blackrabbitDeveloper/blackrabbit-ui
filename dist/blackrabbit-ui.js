@@ -1,4 +1,4 @@
-/* BlackRabbit UI v0.2.0 | MIT */
+/* BlackRabbit UI v0.3.0 | MIT */
 (function () {
   'use strict';
 
@@ -54,7 +54,7 @@
   applyTheme(preferredTheme());
 
   window.BlackRabbitUI = Object.freeze({
-    version: '0.2.0',
+    version: '0.3.0',
     getTheme: () => root.dataset.theme,
     setTheme: applyTheme,
   });

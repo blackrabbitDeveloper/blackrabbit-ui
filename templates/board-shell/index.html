@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{APP_DESCRIPTION}}"><meta name="color-scheme" content="dark light">
+  <title>{{APP_NAME}} — BlackRabbit Utils</title>
+  <link rel="stylesheet" href="vendor/blackrabbit-ui/blackrabbit-ui.css"><link rel="stylesheet" href="css/style.css">
+</head>
+<body data-br-home="https://blackrabbitdeveloper.github.io/" data-br-navigation-target=".app-actions">
+  <header class="br-header"><div class="br-shell br-header__inner"><a class="br-brand" href="./"><span class="br-brand__mark">&gt;_</span><span><span class="br-brand__name">{{APP_COMMAND}}</span><span class="br-brand__caption">content workspace</span></span></a><div class="app-actions"></div></div></header>
+  <main class="br-shell br-main">
+    <section class="board-hero"><div><p class="br-eyebrow">content.index</p><h1 class="br-title">{{APP_NAME}}</h1><p class="br-lead">{{APP_DESCRIPTION}}</p></div><button id="new-post" class="br-button br-button--primary" type="button">＋ 새 글</button></section>
+    <section class="board-toolbar" aria-label="게시글 검색과 필터">
+      <label class="search-field"><span class="sr-only">검색</span><input id="search" class="br-input" type="search" placeholder="제목과 내용 검색…"></label>
+      <label><span class="sr-only">카테고리</span><select id="category" class="br-select"><option value="all">모든 카테고리</option><option>공지</option><option>가이드</option><option>일반</option></select></label>
+      <label><span class="sr-only">정렬</span><select id="sort" class="br-select"><option value="newest">최신순</option><option value="oldest">오래된 순</option><option value="title">제목순</option></select></label>
+    </section>
+    <div class="board-meta"><p><strong id="result-count">0</strong> posts</p><span class="br-status">local storage</span></div>
+    <section id="post-list" class="post-list" aria-live="polite"></section>
+    <section id="empty-state" class="br-card empty-state" hidden><span>⌁</span><h2>게시글이 없습니다.</h2><p>검색 조건을 바꾸거나 첫 글을 작성해 보세요.</p><button class="br-button" data-action="create">새 글 작성</button></section>
+  </main>
+
+  <dialog id="editor-dialog" class="editor-dialog">
+    <form id="editor-form" method="dialog">
+      <div class="dialog-header"><div><p class="br-eyebrow">post.compose</p><h2 id="dialog-title">새 게시글</h2></div><button class="icon-button" value="cancel" aria-label="닫기">×</button></div>
+      <div class="dialog-body">
+        <input id="post-id" name="id" type="hidden">
+        <label class="br-field"><span class="br-label">제목</span><input id="post-title" class="br-input" name="title" required maxlength="80"></label>
+        <label class="br-field"><span class="br-label">카테고리</span><select id="post-category" class="br-select" name="category"><option>일반</option><option>공지</option><option>가이드</option></select></label>
+        <label class="br-field"><span class="br-label">내용</span><textarea id="post-content" class="br-textarea" name="content" required maxlength="3000"></textarea><small id="content-count">0 / 3000</small></label>
+      </div>
+      <div class="dialog-actions"><button class="br-button" value="cancel">취소</button><button class="br-button br-button--primary" value="default">저장</button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" class="confirm-dialog"><form method="dialog"><h2>게시글을 삭제할까요?</h2><p>삭제한 게시글은 복구할 수 없습니다.</p><div class="dialog-actions"><button class="br-button" value="cancel">취소</button><button id="confirm-delete" class="br-button danger" value="default">삭제</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="vendor/blackrabbit-ui/blackrabbit-ui.js"></script><script type="module" src="js/app.js"></script>
+</body>
+</html>

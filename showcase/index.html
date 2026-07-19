@@ -11,7 +11,13 @@
     .showcase-controls { grid-column: span 5; }
     .stack { display: grid; gap: 16px; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .template-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 64px; }
+    .template-card { padding: 20px; }
+    .template-card h2 { margin: 14px 0 0; font-size: 18px; }
+    .template-card p { min-height: 62px; margin: 8px 0 18px; color: var(--br-text-muted); font-size: 12px; line-height: 1.65; }
+    .template-card code { color: var(--br-accent); font: 10px var(--br-font-mono); }
     @media (max-width: 720px) { .showcase-upload, .showcase-controls { grid-column: 1 / -1; } }
+    @media (max-width: 720px) { .template-gallery { grid-template-columns: 1fr; } .template-card p { min-height: auto; } }
   </style>
 </head>
 <body data-br-home="https://blackrabbitdeveloper.github.io/">
@@ -24,7 +30,7 @@
     </div>
   </header>
   <main class="br-shell br-main">
-    <p class="br-eyebrow">v0.2.0 / system.ready</p>
+    <p class="br-eyebrow">v0.3.0 / system.ready</p>
     <h1 class="br-title">Console clarity.<br>Mac polish.</h1>
     <p class="br-lead">BlackRabbit local-first 유틸리티를 위한 가벼운 디자인 시스템입니다.</p>
 
@@ -43,6 +49,12 @@
         </div>
       </section>
     </div>
+
+    <section class="template-gallery" aria-label="앱 템플릿 유형">
+      <article class="br-card template-card"><span class="br-status">utility</span><h2>File Utility</h2><p>파일 입력, 옵션 설정, 진행률, 결과와 오류 상태를 갖춘 처리형 앱입니다.</p><code>--template=utility</code></article>
+      <article class="br-card template-card"><span class="br-status">board</span><h2>Board &amp; CRUD</h2><p>검색, 분류, 작성, 수정, 삭제와 교체 가능한 저장소 계약을 제공합니다.</p><code>--template=board</code></article>
+      <article class="br-card template-card"><span class="br-status">dashboard</span><h2>Data Dashboard</h2><p>핵심 지표, 차트, 분포, 필터 가능한 데이터 테이블을 제공합니다.</p><code>--template=dashboard</code></article>
+    </section>
   </main>
   <script src="../dist/blackrabbit-ui.js"></script>
 </body>
